@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malawi Marketplace PWA</title>
+
+    <!-- Supabase JS library (must be loaded before main.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.35.0/dist/supabase.min.js"></script>
+
+    <!-- Main JS file -->
+    <script src="main.js" defer></script>
+
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Favicon / Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+    <!-- CSS Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <meta name="theme-color" content="#339E35">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Malawi Marketplace</div>
+        <button id="loginBtn" class="btn">Login / Signup</button>
+    </nav>
+
+    <!-- Add Item Section -->
+    <section id="addItemSection">
+        <h2>Add a New Item</h2>
+        <form id="addItemForm">
+            <input type="text" id="itemTitle" placeholder="Title" required>
+            <textarea id="itemDescription" placeholder="Description" required></textarea>
+            <input type="number" id="itemPrice" placeholder="Price (MWK)" required>
+            <input type="text" id="itemLocation" placeholder="Location" required>
+            <input type="text" id="itemCategory" placeholder="Category" required>
+            <input type="file" id="itemImage" accept="image/*" required>
+            <button type="submit">Add Item</button>
+        </form>
+    </section>
+
+    <!-- Marketplace Listings -->
+    <section id="marketplace">
+        <h2>Available Items</h2>
+        <div id="listings" class="listings-container">
+            <!-- Items will load here from Supabase -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Malawi Marketplace | Built with Supabase & PWA</p>
+    </footer>
+
+    <!-- Register Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(() => console.log('Service Worker Registered'))
+                .catch(err => console.error('Service Worker Registration Failed:', err));
+        }
+    </script>
+</body>
+</html>

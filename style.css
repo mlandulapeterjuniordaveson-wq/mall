@@ -1,0 +1,166 @@
+/* =====================
+   General Reset & Fonts
+===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #000;
+    line-height: 1.5;
+}
+
+/* =====================
+   Navbar
+===================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: #CE1126; /* Malawian Red */
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.navbar .btn {
+    background-color: #000; /* Black */
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.navbar .btn:hover {
+    opacity: 0.8;
+}
+
+/* =====================
+   Sections
+===================== */
+section {
+    padding: 20px;
+}
+
+/* Add Item Form */
+#addItemSection {
+    background-color: #fff;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 500px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+#addItemForm input,
+#addItemForm textarea,
+#addItemForm button {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+#addItemForm textarea {
+    resize: vertical;
+}
+
+#addItemForm button {
+    background-color: #339E35; /* Malawian Green */
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+#addItemForm button:hover {
+    opacity: 0.85;
+}
+
+/* =====================
+   Marketplace Listings
+===================== */
+.listings-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.listing-item {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.listing-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.listing-content {
+    padding: 10px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.listing-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+    color: #CE1126; /* Red for title */
+}
+
+.listing-content p {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+.listing-content .price {
+    font-weight: bold;
+    color: #339E35; /* Green for price */
+    margin-bottom: 8px;
+}
+
+.listing-content button {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.listing-content button:hover {
+    opacity: 0.8;
+}
+
+/* =====================
+   Footer
+===================== */
+footer {
+    text-align: center;
+    padding: 12px;
+    background-color: #CE1126; /* Red */
+    color: #fff;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
